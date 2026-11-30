@@ -17,7 +17,8 @@ if ! check_proto --status 2>/dev/null || [ ! -f vendor/generated/perfetto_trace_
 
     check_proto --quiet
 
-    # Generate python code from proto
-    docker run --rm -v $(pwd):/ws -w /ws rvolosatovs/protoc --proto_path=/ws/tmp --python_out=/ws/vendor/generated 'perfetto_trace.proto'
+    # Generate python code from proto. Pin the image: `latest` emits gencode for
+    # protobuf 6.x, which refuses to load under the 5.28.2 runtime in pdm.lock.
+    docker run --rm -v $(pwd):/ws -w /ws rvolosatovs/protoc@sha256:beb0f6c79da5808e500f12dff09ab1efef26c39bfde5dcb139a05d9179b1fc5d --proto_path=/ws/tmp --python_out=/ws/vendor/generated 'perfetto_trace.proto'
 fi
 
